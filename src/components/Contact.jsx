@@ -1,9 +1,5 @@
 import { useState } from 'react'
-
-// To connect the form, sign up at https://formspree.io, create a new form,
-// set the notification email to denesconstruction@gmail.com, then replace
-// the placeholder below with your actual form ID (e.g. "xpwzrqvl").
-const FORMSPREE_ID = 'YOUR_FORMSPREE_FORM_ID'
+import { useForm, ValidationError } from '@formspree/react'
 
 const SERVICES = [
   'Roof Replacement',
@@ -19,37 +15,11 @@ const SERVICES = [
 const INITIAL = { name: '', email: '', phone: '', service: '', message: '' }
 
 export default function Contact() {
+  const [state, handleSubmit] = useForm('mkjnrgdo')
   const [form, setForm] = useState(INITIAL)
-  const [status, setStatus] = useState('idle') // idle | submitting | success | error
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setStatus('submitting')
-
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          _replyto: form.email,
-          _subject: `New estimate request from ${form.name} — ${form.service || 'general inquiry'}`,
-        }),
-      })
-
-      if (res.ok) {
-        setStatus('success')
-        setForm(INITIAL)
-      } else {
-        setStatus('error')
-      }
-    } catch {
-      setStatus('error')
-    }
   }
 
   return (
@@ -157,7 +127,7 @@ export default function Contact() {
 
           {/* Form */}
           <div className="lg:col-span-3">
-            {status === 'success' ? (
+            {state.succeeded ? (
               <div className="bg-green-500 bg-opacity-10 border border-green-500 border-opacity-30 rounded-2xl p-10 text-center">
                 <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,6 +148,8 @@ export default function Contact() {
                 noValidate
                 aria-label="Free estimate request form"
               >
+                <input type="hidden" name="_replyto" value={form.email} />
+                <input type="hidden" name="_subject" value={`New estimate request from ${form.name} — ${form.service || 'general inquiry'}`} />
                 {/* Name + Email row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
@@ -211,6 +183,7 @@ export default function Contact() {
                       placeholder="jane@example.com"
                       className="w-full bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-gray-500 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
                     />
+                    <ValidationError field="email" errors={state.errors} className="text-red-400 text-xs mt-1 block" />
                   </div>
                 </div>
 
@@ -265,9 +238,10 @@ export default function Contact() {
                     placeholder="Describe your project — location (Montross, Stafford, or Fredericksburg VA), scope, timeline, and any specific needs…"
                     className="w-full bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-gray-500 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors resize-y"
                   />
+                  <ValidationError field="message" errors={state.errors} className="text-red-400 text-xs mt-1 block" />
                 </div>
 
-                {status === 'error' && (
+                {state.errors && state.errors.length > 0 && (
                   <p className="text-red-400 text-sm" role="alert">
                     Something went wrong. Please try again or call us at{' '}
                     <a href="tel:+15402951060" className="underline">(540) 295-1060</a>.
@@ -276,11 +250,11 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  disabled={status === 'submitting'}
+                  disabled={state.submitting}
                   className="w-full bg-orange-600 hover:bg-orange-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 px-8 rounded-lg transition-colors text-base focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-navy-900"
-                  aria-busy={status === 'submitting'}
+                  aria-busy={state.submitting}
                 >
-                  {status === 'submitting' ? 'Sending…' : 'Send Estimate Request'}
+                  {state.submitting ? 'Sending…' : 'Send Estimate Request'}
                 </button>
 
                 <p className="text-gray-500 text-xs text-center">
