@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="51 -41 158 158">
+  <title>Denes Construction</title>
+  <!-- Houses-only mark, centered in a square so it reads at tab size -->
+  <polygon points="55,57 98,14 141,57 141,73 55,73" fill="#1a2238"/>
+  <rect x="78" y="10" width="9" height="24" fill="#1a2238"/>
+  <polygon points="109,57 157,3 205,57 205,73 109,73" fill="#1a2238"/>
+  <rect x="149" y="60" width="16" height="11" fill="#ea6c0a"/>
+</svg>

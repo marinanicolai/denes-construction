@@ -1,18 +1,32 @@
 import { useState, useEffect } from 'react'
 
-function LogoMark({ className = '' }) {
+// Houses icon only (cropped to the artwork), so it stays sharp at small sizes.
+export function LogoIcon({ className = '' }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110" className={className} role="img" aria-label="Denes Construction logo">
-      <title>Denes Construction</title>
-      <polygon points="55,57 98,14 141,57 141,73 55,73" fill="#1a2238"/>
-      <rect x="78" y="10" width="9" height="24" fill="#1a2238"/>
-      <polygon points="109,57 157,3 205,57 205,73 109,73" fill="#1a2238"/>
-      <rect x="149" y="60" width="16" height="11" fill="white"/>
-      <line x1="149" y1="65.5" x2="165" y2="65.5" stroke="#1a2238" strokeWidth="1.5"/>
-      <line x1="157" y1="60" x2="157" y2="71" stroke="#1a2238" strokeWidth="1.5"/>
-      <text x="130" y="96" fontFamily="'Playfair Display', Georgia, serif" fontSize="30" fontWeight="700" fill="#1a2238" textAnchor="middle" letterSpacing="3">DENES</text>
-      <text x="130" y="109" fontFamily="Arial, Helvetica, sans-serif" fontSize="9.5" fontWeight="400" fill="#64748b" textAnchor="middle" letterSpacing="4">CONSTRUCTION</text>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="55 3 150 70" className={className} aria-hidden="true" focusable="false">
+      <polygon points="55,57 98,14 141,57 141,73 55,73" fill="currentColor"/>
+      <rect x="78" y="10" width="9" height="24" fill="currentColor"/>
+      <polygon points="109,57 157,3 205,57 205,73 109,73" fill="currentColor"/>
+      <rect x="149" y="60" width="16" height="11" fill="#ea6c0a"/>
     </svg>
+  )
+}
+
+// Horizontal lockup: icon beside real text, so the name is legible on every
+// screen size instead of being shrunk inside an SVG.
+function LogoMark() {
+  return (
+    <span className="flex items-center gap-3">
+      <LogoIcon className="h-9 w-auto text-navy-900" />
+      <span className="flex flex-col leading-none">
+        <span className="font-['Playfair_Display',Georgia,serif] font-bold text-2xl tracking-wider text-navy-900">
+          DENES
+        </span>
+        <span className="mt-1 text-[11px] font-semibold tracking-[0.25em] text-slate-500">
+          CONSTRUCTION
+        </span>
+      </span>
+    </span>
   )
 }
 
@@ -59,10 +73,10 @@ export default function Header() {
           <a
             href="#home"
             aria-label="Denes Construction – Back to top"
-            className="flex-shrink-0"
+            className="flex-shrink-0 rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4"
             onClick={closeMenu}
           >
-            <LogoMark className="h-12 w-auto" />
+            <LogoMark />
           </a>
 
           {/* Desktop nav */}

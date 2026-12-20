@@ -1,3 +1,5 @@
+import { LogoIcon } from './Header'
+
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
@@ -27,10 +29,21 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="lg:col-span-1">
-            {/* Text-based logo for dark background */}
-            <a href="#home" className="inline-block mb-4" aria-label="Denes Construction — Back to top">
-              <span className="font-heading font-black text-2xl text-white">DENES</span>
-              <span className="font-heading font-bold text-2xl text-orange-500"> CONSTRUCTION</span>
+            {/* Logo lockup for dark background */}
+            <a
+              href="#home"
+              className="inline-flex items-center gap-3 mb-4 rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950"
+              aria-label="Denes Construction — Back to top"
+            >
+              <LogoIcon className="h-9 w-auto text-white" />
+              <span className="flex flex-col leading-none">
+                <span className="font-['Playfair_Display',Georgia,serif] font-bold text-2xl tracking-wider text-white">
+                  DENES
+                </span>
+                <span className="mt-1 text-[11px] font-semibold tracking-[0.25em] text-gray-400">
+                  CONSTRUCTION
+                </span>
+              </span>
             </a>
             <p className="text-sm leading-relaxed text-gray-400 mb-5">
               Family-owned construction company founded by Alex Denes, proudly serving{' '}
