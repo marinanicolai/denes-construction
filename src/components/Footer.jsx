@@ -1,26 +1,69 @@
-import { LogoIcon } from './Header'
+import { LogoIcon, NAV_LINKS } from './Header'
+import { useLang, useCopy } from '../i18n'
 
-const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Service Area', href: '#service-area' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Contact', href: '#contact' },
-]
-
-const SERVICES = [
-  'Roof Replacement',
-  'Kitchen Remodeling',
-  'Bathroom Remodeling',
-  'Deck Building & Repair',
-  'New Home Builds',
-  'Home Additions',
-  'General Contracting',
-]
+const COPY = {
+  en: {
+    backToTop: 'Denes Construction — Back to top',
+    about: (
+      <>
+        Family-owned construction company founded by Alex Denes, proudly serving{' '}
+        <strong className="text-gray-300">Montross VA</strong>,{' '}
+        <strong className="text-gray-300">Stafford VA</strong>, and{' '}
+        <strong className="text-gray-300">Fredericksburg VA</strong>.
+      </>
+    ),
+    social: 'Social media links',
+    quickLinks: 'Quick Links',
+    ourServices: 'Our Services',
+    contact: 'Contact Alex Denes',
+    call: 'Call Alex Denes at (540) 295-1060',
+    services: [
+      'Roof Replacement',
+      'Kitchen Remodeling',
+      'Bathroom Remodeling',
+      'Deck Building & Repair',
+      'New Home Builds',
+      'Home Additions',
+      'General Contracting',
+    ],
+    rights: 'Alex Denes, Owner · All rights reserved.',
+    tagline: 'Construction Company · Montross VA · Stafford VA · Fredericksburg VA · Northern Virginia',
+    madeBy: 'Website designed & built by',
+  },
+  es: {
+    backToTop: 'Denes Construction — Volver arriba',
+    about: (
+      <>
+        Empresa de construcción familiar fundada por Alex Denes, con orgullo al servicio de{' '}
+        <strong className="text-gray-300">Montross VA</strong>,{' '}
+        <strong className="text-gray-300">Stafford VA</strong> y{' '}
+        <strong className="text-gray-300">Fredericksburg VA</strong>.
+      </>
+    ),
+    social: 'Redes sociales',
+    quickLinks: 'Enlaces Rápidos',
+    ourServices: 'Nuestros Servicios',
+    contact: 'Contacte a Alex Denes',
+    call: 'Llame a Alex Denes al (540) 295-1060',
+    services: [
+      'Reemplazo de Techos',
+      'Remodelación de Cocinas',
+      'Remodelación de Baños',
+      'Construcción y Reparación de Terrazas',
+      'Construcción de Casas Nuevas',
+      'Ampliaciones de Viviendas',
+      'Contratista General',
+    ],
+    rights: 'Alex Denes, Propietario · Todos los derechos reservados.',
+    tagline: 'Empresa de Construcción · Montross VA · Stafford VA · Fredericksburg VA · Norte de Virginia',
+    madeBy: 'Sitio web diseñado y desarrollado por',
+  },
+}
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { lang } = useLang()
+  const c = useCopy(COPY)
 
   return (
     <footer className="bg-navy-950 text-gray-400" role="contentinfo">
@@ -33,7 +76,7 @@ export default function Footer() {
             <a
               href="#home"
               className="inline-flex items-center gap-3 mb-4 rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950"
-              aria-label="Denes Construction — Back to top"
+              aria-label={c.backToTop}
             >
               <LogoIcon className="h-9 w-auto text-white" />
               <span className="flex flex-col leading-none">
@@ -46,14 +89,11 @@ export default function Footer() {
               </span>
             </a>
             <p className="text-sm leading-relaxed text-gray-400 mb-5">
-              Family-owned construction company founded by Alex Denes, proudly serving{' '}
-              <strong className="text-gray-300">Montross VA</strong>,{' '}
-              <strong className="text-gray-300">Stafford VA</strong>, and{' '}
-              <strong className="text-gray-300">Fredericksburg VA</strong>.
+              {c.about}
             </p>
 
             {/* Social icons */}
-            <div className="flex gap-3" aria-label="Social media links">
+            <div className="flex gap-3" aria-label={c.social}>
               <a
                 href="https://www.facebook.com/denesconstruction"
                 target="_blank"
@@ -81,9 +121,9 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h3 className="text-white font-heading font-semibold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
+            <h3 className="text-white font-heading font-semibold text-sm uppercase tracking-wider mb-4">{c.quickLinks}</h3>
             <ul className="space-y-2.5">
-              {NAV_LINKS.map(({ label, href }) => (
+              {NAV_LINKS[lang].map(({ label, href }) => (
                 <li key={href}>
                   <a
                     href={href}
@@ -98,9 +138,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-heading font-semibold text-sm uppercase tracking-wider mb-4">Our Services</h3>
+            <h3 className="text-white font-heading font-semibold text-sm uppercase tracking-wider mb-4">{c.ourServices}</h3>
             <ul className="space-y-2.5">
-              {SERVICES.map((svc) => (
+              {c.services.map((svc) => (
                 <li key={svc}>
                   <a
                     href="#services"
@@ -115,13 +155,13 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-heading font-semibold text-sm uppercase tracking-wider mb-4">Contact Alex Denes</h3>
+            <h3 className="text-white font-heading font-semibold text-sm uppercase tracking-wider mb-4">{c.contact}</h3>
             <ul className="space-y-4">
               <li>
                 <a
                   href="tel:+15402951060"
                   className="flex items-center gap-3 text-sm text-gray-400 hover:text-orange-400 transition-colors group"
-                  aria-label="Call Alex Denes at (540) 295-1060"
+                  aria-label={c.call}
                 >
                   <span className="w-8 h-8 bg-white bg-opacity-10 group-hover:bg-orange-600 rounded-lg flex items-center justify-center transition-colors flex-shrink-0">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -160,12 +200,25 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white border-opacity-10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
           <p>
-            &copy; {year} Denes Construction · Alex Denes, Owner · All rights reserved.
+            &copy; {year} Denes Construction · {c.rights}
           </p>
           <p className="text-center sm:text-right">
-            Construction Company · Montross VA · Stafford VA · Fredericksburg VA · Northern Virginia
+            {c.tagline}
           </p>
         </div>
+
+        {/* Agency credit */}
+        <p className="mt-6 text-center text-xs text-gray-500">
+          {c.madeBy}{' '}
+          <a
+            href="https://bridgelineworks.com/"
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-gray-300 hover:text-orange-400 underline underline-offset-2 transition-colors"
+          >
+            Bridgeline Works
+          </a>
+        </p>
       </div>
     </footer>
   )

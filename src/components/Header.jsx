@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLang, useCopy } from '../i18n'
 
 // Houses icon only (cropped to the artwork), so it stays sharp at small sizes.
 export function LogoIcon({ className = '' }) {
@@ -30,14 +31,67 @@ function LogoMark() {
   )
 }
 
-const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Service Area', href: '#service-area' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Contact', href: '#contact' },
-]
+export const NAV_LINKS = {
+  en: [
+    { label: 'Home', href: '#home' },
+    { label: 'Services', href: '#services' },
+    { label: 'About', href: '#about' },
+    { label: 'Service Area', href: '#service-area' },
+    { label: 'Gallery', href: '#gallery' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  es: [
+    { label: 'Inicio', href: '#home' },
+    { label: 'Servicios', href: '#services' },
+    { label: 'Nosotros', href: '#about' },
+    { label: 'Área de Servicio', href: '#service-area' },
+    { label: 'Galería', href: '#gallery' },
+    { label: 'Contacto', href: '#contact' },
+  ],
+}
+
+const COPY = {
+  en: {
+    backToTop: 'Denes Construction – Back to top',
+    mainNav: 'Main navigation',
+    mobileNav: 'Mobile navigation',
+    call: 'Call Denes Construction at (540) 295-1060',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+  },
+  es: {
+    backToTop: 'Denes Construction – Volver arriba',
+    mainNav: 'Navegación principal',
+    mobileNav: 'Navegación móvil',
+    call: 'Llame a Denes Construction al (540) 295-1060',
+    openMenu: 'Abrir menú de navegación',
+    closeMenu: 'Cerrar menú de navegación',
+  },
+}
+
+// Switches between English and Spanish. The label is written in the language
+// it switches to, so a Spanish speaker sees "Español" on the English page.
+function LanguageToggle({ className = '', onClick }) {
+  const { lang, setLang } = useLang()
+  const next = lang === 'en' ? 'es' : 'en'
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setLang(next)
+        onClick?.()
+      }}
+      lang={next}
+      className={`flex items-center gap-1.5 whitespace-nowrap border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white text-sm font-semibold px-3 py-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 ${className}`}
+      aria-label={next === 'es' ? 'Ver el sitio en español' : 'View the site in English'}
+    >
+      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+      </svg>
+      {next === 'es' ? 'Español' : 'English'}
+    </button>
+  )
+}
 
 function PhoneIcon() {
   return (
@@ -58,6 +112,9 @@ export default function Header() {
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
+  const { lang } = useLang()
+  const c = useCopy(COPY)
+  const links = NAV_LINKS[lang]
 
   return (
     <header
@@ -72,7 +129,7 @@ export default function Header() {
           {/* Logo */}
           <a
             href="#home"
-            aria-label="Denes Construction – Back to top"
+            aria-label={c.backToTop}
             className="flex-shrink-0 rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4"
             onClick={closeMenu}
           >
@@ -80,59 +137,65 @@ export default function Header() {
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
-            {NAV_LINKS.map(({ label, href }) => (
+          <nav className="hidden lg:flex items-center gap-7" aria-label={c.mainNav}>
+            {links.map(({ label, href }) => (
               <a
                 key={href}
                 href={href}
-                className="text-sm font-semibold text-navy-900 hover:text-orange-600 transition-colors"
+                className="whitespace-nowrap text-sm font-semibold text-navy-900 hover:text-orange-600 transition-colors"
               >
                 {label}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <a
-            href="tel:+15402951060"
-            className="hidden md:flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
-            aria-label="Call Denes Construction at (540) 295-1060"
-          >
-            <PhoneIcon />
-            (540) 295-1060
-          </a>
+          {/* Desktop CTA: language toggle beside the phone number */}
+          <div className="hidden lg:flex items-center gap-3">
+            <LanguageToggle />
+            <a
+              href="tel:+15402951060"
+              className="flex items-center gap-2 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+              aria-label={c.call}
+            >
+              <PhoneIcon />
+              (540) 295-1060
+            </a>
+          </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 rounded-md text-navy-900 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-          >
-            {menuOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-              </svg>
-            )}
-          </button>
+          {/* Mobile: language toggle + hamburger */}
+          <div className="lg:hidden flex items-center gap-2">
+            <LanguageToggle className="px-2.5 py-1.5" onClick={closeMenu} />
+            <button
+              className="p-2 rounded-md text-navy-900 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? c.closeMenu : c.openMenu}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              {menuOpen ? (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`md:hidden bg-white border-t border-gray-100 overflow-hidden transition-all duration-300 ${
+        className={`lg:hidden bg-white border-t border-gray-100 overflow-hidden transition-all duration-300 ${
           menuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}
         aria-hidden={!menuOpen}
       >
-        <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile navigation">
-          {NAV_LINKS.map(({ label, href }) => (
+        <nav className="flex flex-col gap-1 px-4 py-4" aria-label={c.mobileNav}>
+          {links.map(({ label, href }) => (
             <a
               key={href}
               href={href}
@@ -147,7 +210,7 @@ export default function Header() {
               href="tel:+15402951060"
               className="flex items-center gap-2 bg-orange-600 text-white font-semibold px-4 py-3 rounded-lg w-full justify-center"
               onClick={closeMenu}
-              aria-label="Call Denes Construction at (540) 295-1060"
+              aria-label={c.call}
             >
               <PhoneIcon />
               (540) 295-1060
