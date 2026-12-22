@@ -3,7 +3,7 @@
 Marketing website for **Denes Construction** — a family-owned construction company
 founded by Alex Denes, serving Montross VA, Stafford VA, and Fredericksburg VA.
 
-**Live URL (after deploy):** https://marinanicolai.github.io/denes-construction/
+**Live URL (after deploy):** https://bridgelineworks-code.github.io/denes-construction/
 
 ---
 
@@ -67,7 +67,7 @@ To serve from `www.denesconstruction.com`:
 1. In `vite.config.js` change `base: '/denes-construction/'` to `base: '/'`
 2. Create `public/CNAME` containing: `www.denesconstruction.com`
 3. In `.github/workflows/deploy.yml` uncomment the `cname:` line
-4. Add a DNS `CNAME` record: `www` → `marinanicolai.github.io`
+4. Add a DNS `CNAME` record: `www` → `bridgelineworks-code.github.io`
 5. Set the custom domain in GitHub repo → Settings → Pages
 
 ---
